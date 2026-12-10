@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0c11">
+  <meta name="theme-color" content="#000000">
   <meta name="description" content="STONE$ guide to test automation, based on DORA’s research.">
   <title>STONE$ | Test automation</title>
   <link rel="stylesheet" href="styles.css">
@@ -21,21 +21,23 @@
     </div>
   </header>
   <main>
-    <section class="hero frame" aria-labelledby="page-heading">
-      <div class="hero-copy">
-        <h1 id="page-heading">Test<br> automation<span>.</span></h1>
-        <p>Get fast feedback on every change. Build a set of checks your team can trust before releasing software.</p>
-        <a class="button" href="#content">Read the guide</a>
+    <section class="hero" aria-labelledby="page-heading">
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <h1 id="page-heading">Test<br> automation<span>.</span></h1>
+          <p>Get fast feedback on every change. Build a set of checks your team can trust before releasing software.</p>
+          <a class="button" href="#content">Read the guide</a>
+        </div>
       </div>
-      <figure class="pipeline" aria-labelledby="pipeline-caption">
-        <figcaption id="pipeline-caption">An example of fast feedback</figcaption>
-        <ol class="pipeline-list">
-          <li><span class="step-marker" aria-hidden="true">01</span><span><strong>Commit</strong><small>A change enters the pipeline</small></span></li>
-          <li><span class="step-marker" aria-hidden="true">02</span><span><strong>Unit tests</strong><small>Check small pieces in isolation</small></span></li>
-          <li><span class="step-marker" aria-hidden="true">03</span><span><strong>Acceptance tests</strong><small>Check expected behavior end to end</small></span></li>
-        </ol>
-      </figure>
     </section>
+    <figure class="pipeline frame" aria-labelledby="pipeline-caption">
+      <figcaption id="pipeline-caption">An example test pipeline</figcaption>
+      <ol class="pipeline-list">
+        <li><span class="step-marker" aria-hidden="true">01</span><span><strong>Commit</strong><small>A change enters the pipeline</small></span></li>
+        <li><span class="step-marker" aria-hidden="true">02</span><span><strong>Unit tests</strong><small>Check small pieces in isolation</small></span></li>
+        <li><span class="step-marker" aria-hidden="true">03</span><span><strong>Acceptance tests</strong><small>Check expected behavior end to end</small></span></li>
+      </ol>
+    </figure>
     <div class="guide frame" id="content">
       <aside class="contents">
         <nav aria-label="Article sections">
