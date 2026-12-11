@@ -1,0 +1,28 @@
+webservers:
+  hosts:
+    linux:
+      ansible_connection: local
+      stone_publish_user: LOCAL_CONTROLLER_USERNAME
+
+  children:
+    remote_webservers:
+      vars:
+        ansible_connection: ssh
+        ansible_user: ec2-user
+        ansible_ssh_private_key_file: ~/.ssh/stone-ec2.pem
+
+      hosts:
+        linux1:
+          ansible_host: L1_PRIVATE_IP
+          stone_publish_user: ec2-user
+
+        linux2:
+          ansible_host: L2_PRIVATE_IP
+          stone_publish_user: stone2
+          # After bootstrapping stone2 and verifying SSH, uncomment:
+          # ansible_user: stone2
+          # ansible_ssh_private_key_file: ~/.ssh/stone2
+
+        linux3:
+          ansible_host: L3_PRIVATE_IP
+          stone_publish_user: stone3

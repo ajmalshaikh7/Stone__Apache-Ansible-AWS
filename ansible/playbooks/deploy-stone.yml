@@ -1,0 +1,8 @@
+---
+- name: Deploy the STONE$ website
+  hosts: webservers
+  become: true
+
+  roles:
+    - apache
+    - stone_site

@@ -1,0 +1,39 @@
+---
+- name: Set up the publishing account
+  hosts: remote_webservers
+  become: true
+  vars:
+    ansible_user: ec2-user
+
+  tasks:
+    - name: Create the publishing user
+      user:
+        name: "{{ stone_publish_user }}"
+        state: present
+        create_home: true
+        shell: /bin/bash
+
+    - name: Create the publishing user's SSH directory
+      file:
+        path: "/home/{{ stone_publish_user }}/.ssh"
+        state: directory
+        owner: "{{ stone_publish_user }}"
+        mode: '0700'
+
+    - name: Authorize the publishing user's SSH key
+      lineinfile:
+        path: "/home/{{ stone_publish_user }}/.ssh/authorized_keys"
+        line: "{{ lookup('file', lookup('env', 'HOME') ~ '/.ssh/' ~ stone_publish_user ~ '.pub') }}"
+        create: true
+        owner: "{{ stone_publish_user }}"
+        mode: '0600'
+
+    - name: Give the publishing user passwordless sudo
+      copy:
+        dest: /etc/sudoers.d/90-stone
+        content: |
+          "{{ stone_publish_user }}" ALL=(ALL) NOPASSWD: ALL
+        owner: root
+        group: root
+        mode: '0440'
+        validate: '/usr/sbin/visudo -cf %s'

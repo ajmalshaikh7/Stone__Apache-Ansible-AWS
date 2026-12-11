@@ -1,0 +1,22 @@
+- name: Create the publishing user
+  user:
+    name: "{{ stone_publish_user }}"
+    state: present
+    create_home: true
+
+- name: Create the STONE$ website directory
+  file:
+    path: /var/www/html/stone
+    state: directory
+    owner: "{{ stone_publish_user }}"
+    group: root
+    mode: '0755'
+
+- name: Copy the STONE$ site files
+  become: "{{ ansible_connection == 'local' or ansible_user != stone_publish_user }}"
+  copy:
+    src: "{{ playbook_dir }}/../../site/"
+    dest: /var/www/html/stone/
+    owner: "{{ stone_publish_user }}"
+    mode: '0644'
+    directory_mode: '0755'

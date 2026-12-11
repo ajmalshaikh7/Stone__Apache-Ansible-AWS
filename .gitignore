@@ -1,0 +1,4 @@
+ansible/inventory/hosts.yml
+*.swp
+*.pem
+*.ppk
